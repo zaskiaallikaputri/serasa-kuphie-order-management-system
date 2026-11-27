@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serasa Kuphie — POS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="stage">
+<div class="bezel">
+<div class="screen">
+
+  <!-- ============ LOGIN ============ -->
+  <div class="view active" id="view-login">
+    <div class="login-art">
+      <div class="brand-mark">
+        <span class="icon">local_cafe</span>
+        <div class="name">Serasa Kuphie</div>
+        <div class="tag">KEDAI KOPI &amp; RASA ACEH</div>
+      </div>
+    </div>
+    <div class="login-panel">
+      <div class="login-card">
+        <h1>Selamat Datang</h1>
+        <p class="sub">Silakan masuk untuk melanjutkan<br>ke sistem <b>Serasa Kuphie</b></p>
+        <div class="field-label">Username / Email</div>
+        <div class="field"><span class="icon">person</span><input placeholder="owner@serasakuphie.id"></div>
+        <div class="field-label">Password</div>
+        <div class="field"><span class="icon">lock</span><input type="password" value="serasa123"></div>
+        <div class="forgot">Lupa password?</div>
+        <div class="btn-login" data-action="goRole">Masuk</div>
+        <div class="hr"></div>
+        <div class="login-note"><span class="icon">lock</span><p>Sistem hanya dapat diakses oleh owner, kasir dan dapur.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ ROLE SELECT ============ -->
+  <div class="view" id="view-role">
+    <div class="role-back" data-action="goLogin"><span class="icon">arrow_back</span></div>
+    <img class="brand-logo" src="assets/logo.png" alt="Serasa Kuphie">
+    <div class="role-brand-name">SERASA</div>
+    <div class="role-brand-sub">KUPHIE</div>
+    <div class="role-title">Pilih Peran Anda</div>
+    <div class="role-desc">Pilih peran anda untuk masuk ke sistem dan<br>mengakses fitur sesuai hak akses.</div>
+    <div class="role-cards">
+      <div class="role-card">
+        <div class="badge"><span class="icon">account_circle</span></div>
+        <h3>Owner</h3>
+        <p>Kelola operasional, produk,<br>pesanan, laporan bisnis.</p>
+        <div class="go" data-action="goOwner">Masuk sebagai Owner <span class="icon">arrow_forward</span></div>
+      </div>
+      <div class="role-card">
+        <div class="badge"><span class="icon">point_of_sale</span></div>
+        <h3>Kasir</h3>
+        <p>Kelola transaksi penjualan, pembayaran,<br>dan data pelanggan</p>
+        <div class="go" data-action="goKasir">Masuk sebagai Kasir <span class="icon">arrow_forward</span></div>
+      </div>
+      <div class="role-card">
+        <div class="badge"><span class="icon">restaurant</span></div>
+        <h3>Dapur</h3>
+        <p>Kelola pesanan masuk, proses masak,<br>dan update status.</p>
+        <div class="go" data-action="goDapur">Masuk sebagai Dapur <span class="icon">arrow_forward</span></div>
+      </div>
+    </div>
+    <div class="role-footer"><span class="icon">verified_user</span><p>Setiap peran memiliki akses dan fitur yang berbeda.<br>Pastikan anda memilih peran yang sesuai.</p></div>
+  </div>
+
+  <!-- ============ APP SHELL ============ -->
+  <div class="view" id="view-app">
+    <div class="sidebar">
+      <div class="sidebar-head"><span class="icon">storefront</span><div class="brand" id="brandLine"></div></div>
+      <div class="sidebar-sep"></div>
+      <div class="sidebar-label" id="menuLabel">MENU UTAMA</div>
+      <div id="navList"></div>
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-logout" data-action="logout"><span class="icon">logout</span><span>Log Out</span></div>
+    </div>
+
+    <div class="content">
+
+      <!-- ---- OWNER: Dashboard ---- -->
+      <div class="page" data-page="owner:dash">
+        <div class="topbar"><div class="topbar-icons"><div class="bell"><span class="icon">notifications</span></div><div class="acct"><span class="icon">account_circle</span></div></div></div>
+        <div class="page-body">
+          <div class="banner-welcome">
+            <div>
+              <div class="eyebrow">SELAMAT DATANG KEMBALI</div>
+              <div class="title">SERASA KUPHIE</div>
+              <div class="sub">Senin, 20 Juli 2026 · Toko Buka</div>
+            </div>
+            <div class="cta" data-action="goLaporan">Lihat Laporan</div>
+          </div>
+
+          <div class="alert-warning" id="lowStockAlert">
+            <span class="icon">warning</span>
+            <p>2 produk hampir habis — Mie Aceh Goreng (4 porsi) dan Kopi Gayo (6 porsi).</p>
+            <span class="link" data-action="goProduk">Kelola Stok →</span>
+          </div>
+
+          <div class="grid-4">
+            <div class="stat-tile"><div class="row"><span class="icon" style="color:#1a9c4c">payments</span><div class="trend up">12% <span class="icon" style="font-size:15px">trending_up</span></div></div><div class="value">Rp. 500.000</div><div class="label">Pendapatan Hari Ini</div><div class="foot">Dari 50 Transaksi</div></div>
+            <div class="stat-tile"><div class="row"><span class="icon" style="color:#2a6ddb">shopping_cart</span><div class="trend" style="color:#2a6ddb">10% <span class="icon" style="font-size:15px">trending_up</span></div></div><div class="value">10</div><div class="label">Total Pesanan</div><div class="foot">5 Sedang Proses</div></div>
+            <div class="stat-tile"><div class="row"><span class="icon" style="color:#3a3a3a">inventory_2</span></div><div class="value">20</div><div class="label">Produk</div><div class="foot">2 Produk Stok Habis</div></div>
+            <div class="stat-tile"><div class="row"><span class="icon" style="color:#e0a41a">star</span></div><div class="value">5.0</div><div class="label">Rating Toko</div><div class="foot">Nilai Terbaik untuk Toko</div></div>
+          </div>
+
+          <div class="grid-2" style="grid-template-columns:1.05fr .95fr;flex:1;min-height:300px">
+            <div class="card" style="display:flex;flex-direction:column">
+              <div style="display:flex;align-items:flex-start;justify-content:space-between">
+                <div><h3>Pendapatan Hari Ini</h3><div class="caption">Total : Rp. 500.000</div></div>
+                <div class="btn btn-flat">Ekspor</div>
+              </div>
+              <div style="flex:1"></div>
+              <div class="bars">
+                <div class="y-axis"><div>200</div><div>150</div><div>100</div><div>50</div><div>0</div></div>
+                <div class="plot">
+                  <div class="track">
+                    <div class="col"><div class="bar" style="height:44%"></div></div>
+                    <div class="col"><div class="bar" style="height:70%"></div></div>
+                    <div class="col"><div class="bar" style="height:60%"></div></div>
+                    <div class="col"><div class="bar" style="height:47%"></div></div>
+                    <div class="col"><div class="bar" style="height:92%"></div></div>
+                    <div class="col"><div class="bar" style="height:57%"></div></div>
+                    <div class="col"><div class="bar" style="height:64%"></div></div>
+                  </div>
+                  <div class="x-axis"><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div></div>
+                </div>
+              </div>
+            </div>
+            <div class="card" style="display:flex;flex-direction:column">
+              <h3>Status Pesanan</h3>
+              <div class="status-list" style="margin-top:14px">
+                <div><div class="row-top"><span>Menunggu</span><span>2</span></div><div class="track"><div class="fill" style="width:40%;background:#e8b427"></div></div></div>
+                <div><div class="row-top"><span>Diproses</span><span>2</span></div><div class="track"><div class="fill" style="width:40%;background:#3b82f6"></div></div></div>
+                <div><div class="row-top"><span>Siap Diantar</span><span>2</span></div><div class="track"><div class="fill" style="width:40%;background:#4bbf5a"></div></div></div>
+                <div><div class="row-top"><span>Selesai</span><span>2</span></div><div class="track"><div class="fill" style="width:40%;background:#9a9a9a"></div></div></div>
+                <div><div class="row-top"><span>Dibatalkan</span><span>2</span></div><div class="track"><div class="fill" style="width:40%;background:#e35555"></div></div></div>
+              </div>
+              <div class="divider"></div>
+              <div class="kv">Total Pesanan Hari Ini</div>
+              <div class="kv-value"><div class="num">10</div><div class="kv">Pesanan</div></div>
+              <div style="flex:1"></div>
+              <div class="btn btn-ghost" style="margin-top:12px;width:100%;justify-content:center;color:var(--accent)" data-action="goPesanan">Kelola Pesanan <span class="icon">arrow_forward</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ---- OWNER: Pesanan ---- -->
+      <div class="page" data-page="owner:pesanan">
+        <div class="page-head"><div class="page-head-text"><div class="title">Pesanan</div></div><div class="topbar-icons"><div class="bell"><span class="icon">notifications</span></div><div class="acct"><span class="icon">account_circle</span></div></div></div>
+        <div class="page-body">
+          <div class="grid-5">
+            <div style="background:linear-gradient(180deg,#fdf3cd,#f7e9b0);border-radius:10px;padding:14px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.06)"><div style="font:700 22px Poppins;color:#8a6a09">2</div><div style="font:500 12px Poppins;color:#8a6a09">Menunggu</div></div>
+            <div style="background:linear-gradient(180deg,#dbeafe,#c9dffb);border-radius:10px;padding:14px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.06)"><div style="font:700 22px Poppins;color:#1d4fa8">2</div><div style="font:500 12px Poppins;color:#1d4fa8">Diproses</div></div>
+            <div style="background:linear-gradient(180deg,#d9f5cf,#c6edbb);border-radius:10px;padding:14px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.06)"><div style="font:700 22px Poppins;color:#2c7a2c">2</div><div style="font:500 12px Poppins;color:#2c7a2c">Siap Diambil</div></div>
+            <div style="background:linear-gradient(180deg,#ececec,#dedede);border-radius:10px;padding:14px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.06)"><div style="font:700 22px Poppins;color:#4a4a4a">2</div><div style="font:500 12px Poppins;color:#4a4a4a">Selesai</div></div>
+            <div style="background:linear-gradient(180deg,#fbd0d0,#f6bcbc);border-radius:10px;padding:14px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.06)"><div style="font:700 22px Poppins;color:#a92626">2</div><div style="font:500 12px Poppins;color:#a92626">Dibatalkan</div></div>
+          </div>
+          <div class="card">
+            <div class="toolbar">
+              <div class="search-box"><span class="icon">search</span><input placeholder="Cari ID pesanan atau nama pelanggan"></div>
+              <div class="btn btn-ghost">Semua Status <span class="icon">expand_more</span></div>
+              <div style="flex:1"></div>
+              <div class="btn btn-ghost"><span class="icon">refresh</span> Refresh</div>
+              <div class="btn btn-primary"><span class="icon">download</span> Ekspor</div>
+            </div>
+            <div class="table-head cols-orders" style="margin-top:12px"><div>ID Pesanan</div><div>Pelanggan</div><div>Item Pesanan</div><div>Waktu</div><div>Status</div><div>Aksi</div></div>
+            <div class="table-row cols-orders"><div>#123ABC</div><div>Budi</div><div>Nasi Goreng x 2</div><div>20.00 WIB</div><div><span class="badge wait">Menunggu</span></div><div><span class="chip-cancel">Batalkan</span></div></div>
+            <div class="table-row cols-orders"><div>#124ABD</div><div>Sari</div><div>Mie Aceh x 1</div><div>20.05 WIB</div><div><span class="badge wait">Menunggu</span></div><div><span class="chip-cancel">Batalkan</span></div></div>
+            <div class="table-row cols-orders"><div>#125ACE</div><div>Budi</div><div>Kopi Sanger x 3</div><div>20.10 WIB</div><div><span class="badge proc">Diproses</span></div><div><span class="chip-cancel">Batalkan</span></div></div>
+            <div class="table-row cols-orders"><div>#126ADF</div><div>Rani</div><div>Nasi Goreng x 2</div><div>20.14 WIB</div><div><span class="badge proc">Diproses</span></div><div><span class="chip-cancel">Batalkan</span></div></div>
+            <div class="table-row cols-orders"><div>#127AEG</div><div>Doni</div><div>Teh Tarik x 4</div><div>20.20 WIB</div><div><span class="badge ready">Siap Diambil</span></div><div><span class="chip-cancel">Batalkan</span></div></div>
+            <div class="table-row cols-orders"><div>#128AFH</div><div>Budi</div><div>Mie Aceh x 2</div><div>20.26 WIB</div><div><span class="badge ready">Siap Diambil</span></div><div><span class="chip-cancel">Batalkan</span></div></div>
+            <div class="table-row cols-orders"><div>#129AGI</div><div>Intan</div><div>Nasi Goreng x 1</div><div>20.31 WIB</div><div><span class="badge done">Selesai</span></div><div><span class="chip-cancel disabled">Batalkan</span></div></div>
+            <div class="table-row cols-orders"><div>#130AHJ</div><div>Budi</div><div>Kopi Gayo x 2</div><div>20.38 WIB</div><div><span class="badge done">Selesai</span></div><div><span class="chip-cancel disabled">Batalkan</span></div></div>
+            <div class="table-row cols-orders"><div>#131AIK</div><div>Feri</div><div>Nasi Goreng x 2</div><div>20.44 WIB</div><div><span class="badge cancel">Dibatalkan</span></div><div><span class="chip-cancel disabled">Batalkan</span></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ---- OWNER: Produk ---- -->
+      <div class="page" data-page="owner:produk">
+        <div class="page-head">
+          <div class="page-head-text"><div class="title">Produk</div><div class="sub">Kelola menu, harga dan stok</div></div>
+          <div class="topbar-icons"><div class="btn btn-primary"><span class="icon">add</span> Tambah Produk</div><div class="acct"><span class="icon">account_circle</span></div></div>
+        </div>
+        <div class="page-body">
+          <div class="category-pills">
+            <div class="pill is-active">Semua (20)</div>
+            <div class="pill">Makanan (8)</div>
+            <div class="pill">Minuman (9)</div>
+            <div class="pill">Snack (3)</div>
+          </div>
+          <div class="card">
+            <div class="table-head cols-products"><div></div><div>Nama Produk</div><div>Kategori</div><div>Harga</div><div>Stok</div><div>Status</div><div style="text-align:center">Aksi</div></div>
+            <div class="table-row cols-products"><img class="prod-thumb" src="assets/nasi-goreng.png"><div style="font-weight:500">Nasi Goreng Aceh</div><div>Makanan</div><div>Rp. 30.000</div><div>24</div><div><span class="badge ready">Tersedia</span></div><div class="row-actions" style="text-align:center"><span class="icon">edit</span> <span class="icon del">delete</span></div></div>
+            <div class="table-row cols-products"><img class="prod-thumb" src="assets/mie-aceh.png"><div style="font-weight:500">Mie Aceh Goreng</div><div>Makanan</div><div>Rp. 25.000</div><div>4</div><div><span class="badge wait">Stok Menipis</span></div><div class="row-actions" style="text-align:center"><span class="icon">edit</span> <span class="icon del">delete</span></div></div>
+            <div class="table-row cols-products"><img class="prod-thumb" src="assets/teh-tarik.png"><div style="font-weight:500">Teh Tarik Original</div><div>Minuman</div><div>Rp. 20.000</div><div>60</div><div><span class="badge ready">Tersedia</span></div><div class="row-actions" style="text-align:center"><span class="icon">edit</span> <span class="icon del">delete</span></div></div>
+            <div class="table-row cols-products"><img class="prod-thumb" src="assets/teh-tarik.png"><div style="font-weight:500">Kopi Sanger</div><div>Minuman</div><div>Rp. 18.000</div><div>38</div><div><span class="badge ready">Tersedia</span></div><div class="row-actions" style="text-align:center"><span class="icon">edit</span> <span class="icon del">delete</span></div></div>
+            <div class="table-row cols-products"><img class="prod-thumb" src="assets/nasi-goreng.png"><div style="font-weight:500">Nasi Goreng Kambing</div><div>Makanan</div><div>Rp. 35.000</div><div>12</div><div><span class="badge ready">Tersedia</span></div><div class="row-actions" style="text-align:center"><span class="icon">edit</span> <span class="icon del">delete</span></div></div>
+            <div class="table-row cols-products"><img class="prod-thumb" src="assets/teh-tarik.png"><div style="font-weight:500">Kopi Gayo Tubruk</div><div>Minuman</div><div>Rp. 22.000</div><div>6</div><div><span class="badge wait">Stok Menipis</span></div><div class="row-actions" style="text-align:center"><span class="icon">edit</span> <span class="icon del">delete</span></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ---- OWNER: Laporan ---- -->
+      <div class="page" data-page="owner:laporan">
+        <div class="page-head"><div class="page-head-text"><div class="title">Laporan</div></div><div class="topbar-icons"><div class="bell"><span class="icon">notifications</span></div><div class="acct"><span class="icon">account_circle</span></div></div></div>
+        <div class="page-body">
+          <div class="grid-3">
+            <div class="card"><div style="display:flex;align-items:flex-start;justify-content:space-between"><span class="icon" style="font-size:26px;color:#1a9c4c">trending_up</span><div style="text-align:right"><div style="font:600 11.5px Poppins;color:#1a9c4c">↗ 15%</div><div style="font:400 10px Poppins;color:#9a9a9a">Dari bulan lalu</div></div></div><div style="margin-top:16px;font:700 21px Poppins;color:#141414">Rp 20.000.000</div><div style="font:500 12px Poppins;color:#5a5a5a">Pendapatan Bulan Ini</div></div>
+            <div class="card"><div style="display:flex;align-items:flex-start;justify-content:space-between"><span class="icon" style="font-size:26px;color:#2a2a2a">shopping_bag</span><div style="text-align:right"><div style="font:600 11.5px Poppins;color:#c02020">↘ 15%</div><div style="font:400 10px Poppins;color:#9a9a9a">Dari bulan lalu</div></div></div><div style="margin-top:16px;font:700 21px Poppins;color:#141414">500</div><div style="font:500 12px Poppins;color:#5a5a5a">Total Pesanan</div></div>
+            <div class="card"><div style="display:flex;align-items:flex-start;justify-content:space-between"><span class="icon" style="font-size:26px;color:#1a9c4c">payments</span><div style="text-align:right"><div style="font:600 11.5px Poppins;color:#1a9c4c">↗ 15%</div><div style="font:400 10px Poppins;color:#9a9a9a">Dari bulan lalu</div></div></div><div style="margin-top:16px;font:700 21px Poppins;color:#141414">Rp. 50.000</div><div style="font:500 12px Poppins;color:#5a5a5a">Rata-rata Nilai Pesanan</div></div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div style="display:flex;align-items:flex-start;justify-content:space-between">
+                <div><div style="font:700 15px Poppins;color:#141414">Pendapatan Harian</div><div class="caption">Minggu Ini (Senin - Minggu)</div></div>
+                <div class="btn btn-primary">Minggu ini <span class="icon">expand_more</span></div>
+              </div>
+              <div style="display:flex;justify-content:center;gap:20px;margin-top:10px;font:400 10.5px Poppins;color:#5a5a5a">
+                <div style="display:flex;align-items:center;gap:6px"><div style="width:9px;height:9px;border-radius:50%;background:#ee1c1c"></div>Pemasukan</div>
+                <div style="display:flex;align-items:center;gap:6px"><div style="width:9px;height:9px;border-radius:50%;background:#6b2222"></div>Pengeluaran</div>
+              </div>
+              <div style="margin-top:8px;display:flex;align-items:flex-end;gap:9px;height:150px;border-bottom:1px solid #dcdcdc;background:repeating-linear-gradient(#f1f1f1 0 1px,transparent 1px 37px)">
+                <div style="flex:1;display:flex;justify-content:center;align-items:flex-end;gap:4px;height:100%"><div style="width:11px;height:96%;background:#ee1c1c;border-radius:3px 3px 0 0"></div><div style="width:11px;height:30%;background:#6b2222;border-radius:3px 3px 0 0"></div></div>
+                <div style="flex:1;display:flex;justify-content:center;align-items:flex-end;gap:4px;height:100%"><div style="width:11px;height:57%;background:#ee1c1c;border-radius:3px 3px 0 0"></div><div style="width:11px;height:70%;background:#6b2222;border-radius:3px 3px 0 0"></div></div>
+                <div style="flex:1;display:flex;justify-content:center;align-items:flex-end;gap:4px;height:100%"><div style="width:11px;height:78%;background:#ee1c1c;border-radius:3px 3px 0 0"></div><div style="width:11px;height:60%;background:#6b2222;border-radius:3px 3px 0 0"></div></div>
+                <div style="flex:1;display:flex;justify-content:center;align-items:flex-end;gap:4px;height:100%"><div style="width:11px;height:76%;background:#ee1c1c;border-radius:3px 3px 0 0"></div><div style="width:11px;height:26%;background:#6b2222;border-radius:3px 3px 0 0"></div></div>
+                <div style="flex:1;display:flex;justify-content:center;align-items:flex-end;gap:4px;height:100%"><div style="width:11px;height:35%;background:#ee1c1c;border-radius:3px 3px 0 0"></div><div style="width:11px;height:88%;background:#6b2222;border-radius:3px 3px 0 0"></div></div>
+                <div style="flex:1;display:flex;justify-content:center;align-items:flex-end;gap:4px;height:100%"><div style="width:11px;height:64%;background:#ee1c1c;border-radius:3px 3px 0 0"></div><div style="width:11px;height:56%;background:#6b2222;border-radius:3px 3px 0 0"></div></div>
+                <div style="flex:1;display:flex;justify-content:center;align-items:flex-end;gap:4px;height:100%"><div style="width:11px;height:47%;background:#ee1c1c;border-radius:3px 3px 0 0"></div><div style="width:11px;height:22%;background:#6b2222;border-radius:3px 3px 0 0"></div></div>
+              </div>
+              <div style="display:flex;gap:9px;margin-top:7px;font:400 10px Poppins;color:#8a8a8a;text-align:center"><div style="flex:1">Senin</div><div style="flex:1">Selasa</div><div style="flex:1">Rabu</div><div style="flex:1">Kamis</div><div style="flex:1">Jumat</div><div style="flex:1">Sabtu</div><div style="flex:1">Minggu</div></div>
+            </div>
+
+            <div class="card">
+              <div style="display:flex;align-items:flex-start;justify-content:space-between">
+                <div><div style="font:700 15px Poppins;color:#141414">Jumlah Pesanan</div><div class="caption">Minggu Ini (Senin - Minggu)</div></div>
+                <div class="btn btn-primary">Minggu ini <span class="icon">expand_more</span></div>
+              </div>
+              <div style="margin-top:20px;display:flex;gap:8px">
+                <div style="display:flex;flex-direction:column;justify-content:space-between;height:150px;font:400 9.5px Poppins;color:#9a9a9a;text-align:right;width:22px"><div>300</div><div>200</div><div>100</div><div>0</div></div>
+                <div style="flex:1">
+                  <svg viewBox="0 0 300 150" preserveAspectRatio="none" style="width:100%;height:150px;display:block;border-bottom:1px solid #dcdcdc">
+                    <line x1="0" y1="1" x2="300" y2="1" stroke="#f1f1f1"></line>
+                    <line x1="0" y1="50" x2="300" y2="50" stroke="#f1f1f1"></line>
+                    <line x1="0" y1="100" x2="300" y2="100" stroke="#f1f1f1"></line>
+                    <polyline points="14,84 62,20 110,60 158,128 206,78 254,74 294,86" fill="none" stroke="#ee1c1c" stroke-width="2.5" stroke-linejoin="round"></polyline>
+                    <circle cx="14" cy="84" r="4" fill="#ee1c1c"></circle><circle cx="62" cy="20" r="4" fill="#ee1c1c"></circle><circle cx="110" cy="60" r="4" fill="#ee1c1c"></circle><circle cx="158" cy="128" r="4" fill="#ee1c1c"></circle><circle cx="206" cy="78" r="4" fill="#ee1c1c"></circle><circle cx="254" cy="74" r="4" fill="#ee1c1c"></circle><circle cx="294" cy="86" r="4" fill="#ee1c1c"></circle>
+                  </svg>
+                  <div style="display:flex;margin-top:7px;font:400 10px Poppins;color:#8a8a8a;text-align:center"><div style="flex:1">Mon</div><div style="flex:1">Tue</div><div style="flex:1">Wed</div><div style="flex:1">Thu</div><div style="flex:1">Fri</div><div style="flex:1">Sat</div><div style="flex:1">Sun</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h3>Komposisi Pengeluaran</h3>
+              <div class="caption">Bulan ini</div>
+              <div style="margin-top:14px;display:flex;align-items:center;gap:22px">
+                <div class="donut" style="background:conic-gradient(#7c6cf0 0 40%,#4b7bec 40% 54.5%,#f5a94b 54.5% 63.6%,#43c7dd 63.6% 81.8%,#f47b7b 81.8% 100%)"></div>
+                <div style="display:flex;flex-direction:column;gap:13px;font:400 12px Poppins;color:#2a2a2a">
+                  <div class="legend-item"><div class="legend-dot" style="background:#7c6cf0"></div>44% Belanja</div>
+                  <div class="legend-item"><div class="legend-dot" style="background:#4b7bec"></div>16% Internet</div>
+                  <div class="legend-item"><div class="legend-dot" style="background:#f5a94b"></div>10% Listrik</div>
+                  <div class="legend-item"><div class="legend-dot" style="background:#43c7dd"></div>20% Gaji Karyawan</div>
+                  <div class="legend-item"><div class="legend-dot" style="background:#f47b7b"></div>20% Lainnya</div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <h3>Ringkasan Keuangan</h3>
+              <div class="caption">Bulan ini</div>
+              <div style="margin-top:12px">
+                <div class="finance-row"><span>Total Pendapatan</span><span>Rp. 20.000.000</span></div>
+                <div class="finance-row"><span>Total Pengeluaran</span><span>Rp. 10.000.000</span></div>
+                <div class="finance-row"><span>Laba Bersih</span><span>Rp. 10.000.000</span></div>
+                <div class="finance-row"><span>Margin Laba</span><span style="font-weight:600;color:#1a9c4c">57%</span></div>
+                <div class="finance-row"><span>Rata Rata Transaksi</span><span>Rp. 100.000</span></div>
+              </div>
+              <div style="margin-top:6px;font:600 13px Poppins;color:#141414">Insight Keuangan</div>
+              <div class="insight up"><span class="icon">trending_up</span><div><div class="t1">Pendapatan Naik 10%</div><div class="t2">Dibanding Bulan Lalu</div></div></div>
+              <div class="insight down"><span class="icon">trending_down</span><div><div class="t1">Pengeluaran Naik 10%</div><div class="t2">Dibanding Bulan Lalu</div></div></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Riwayat Transaksi</h3>
+            <div class="table-head cols-finance" style="margin-top:12px"><div>Tanggal</div><div>ID Pesanan</div><div>Pendapatan</div><div>Laba Bersih</div><div>Metode Pembayaran</div></div>
+            <div class="table-row cols-finance"><div>28 Juni 2025</div><div>#123ABC</div><div>Rp. 100.000</div><div style="color:#1a9c4c;font-weight:600">Rp. 60.000</div><div>Tunai</div></div>
+            <div class="table-row cols-finance"><div>28 Juni 2025</div><div>#124ABD</div><div>Rp. 100.000</div><div style="color:#1a9c4c;font-weight:600">Rp. 60.000</div><div>Tunai</div></div>
+            <div class="table-row cols-finance"><div>28 Juni 2025</div><div>#125ACE</div><div>Rp. 100.000</div><div style="color:#1a9c4c;font-weight:600">Rp. 60.000</div><div>Qris</div></div>
+            <div class="table-row cols-finance"><div>28 Juni 2025</div><div>#126ADF</div><div>Rp. 100.000</div><div style="color:#1a9c4c;font-weight:600">Rp. 60.000</div><div style="display:flex;align-items:center;justify-content:space-between">Debit <span class="btn btn-primary">Lihat Semua <span class="icon" style="font-size:15px">expand_more</span></span></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ---- KASIR: POS ---- -->
+      <div class="page" data-page="kasir:pos">
+        <div class="page-head">
+          <div class="page-head-text"><div class="title">Kasir</div><div class="sub">Proses Transaksi Penjualan</div></div>
+          <div class="shift-info">Shift Pagi · 08.00 - 16.00 <span class="icon" style="font-size:27px;color:var(--accent)">account_circle</span></div>
+        </div>
+        <div class="pos-body">
+          <div class="pos-left">
+            <div class="toolbar">
+              <div class="search-box"><span class="icon">search</span><input placeholder="Cari Produk"></div>
+              <input placeholder="No Meja" style="width:104px;border:1px solid #dcdcdc;border-radius:9px;height:38px;padding:0 14px;font:400 12.5px Poppins">
+              <input placeholder="Nama Pelanggan" style="width:150px;border:1px solid #dcdcdc;border-radius:9px;height:38px;padding:0 14px;font:400 12.5px Poppins">
+            </div>
+            <div class="pos-filters">
+              <div class="pill2 is-active">Semua</div>
+              <div class="pill2">Makanan</div>
+              <div class="pill2">Minuman</div>
+              <div class="pill2">Snack</div>
+            </div>
+            <div class="product-grid" id="productGrid">
+              <div class="product-card" data-name="Nasi Goreng Aceh" data-price="30000"><img src="assets/nasi-goreng.png"><div class="info"><div class="name">Nasi Goreng Aceh</div><div class="price">Rp. 30.000</div></div></div>
+              <div class="product-card" data-name="Nasi Goreng Kambing" data-price="35000"><img src="assets/nasi-goreng.png"><div class="info"><div class="name">Nasi Goreng Kambing</div><div class="price">Rp. 35.000</div></div></div>
+              <div class="product-card" data-name="Nasi Goreng Seafood" data-price="38000"><img src="assets/nasi-goreng.png"><div class="info"><div class="name">Nasi Goreng Seafood</div><div class="price">Rp. 38.000</div></div></div>
+              <div class="product-card" data-name="Mie Aceh Goreng" data-price="25000"><img src="assets/mie-aceh.png"><div class="info"><div class="name">Mie Aceh Goreng</div><div class="price">Rp. 25.000</div></div></div>
+              <div class="product-card" data-name="Mie Aceh Kuah" data-price="26000"><img src="assets/mie-aceh.png"><div class="info"><div class="name">Mie Aceh Kuah</div><div class="price">Rp. 26.000</div></div></div>
+              <div class="product-card" data-name="Mie Aceh Tumis" data-price="27000"><img src="assets/mie-aceh.png"><div class="info"><div class="name">Mie Aceh Tumis</div><div class="price">Rp. 27.000</div></div></div>
+              <div class="product-card" data-name="Teh Tarik Original" data-price="20000"><img src="assets/teh-tarik.png"><div class="info"><div class="name">Teh Tarik Original</div><div class="price">Rp. 20.000</div></div></div>
+              <div class="product-card" data-name="Kopi Sanger" data-price="18000"><img src="assets/teh-tarik.png"><div class="info"><div class="name">Kopi Sanger</div><div class="price">Rp. 18.000</div></div></div>
+              <div class="product-card" data-name="Kopi Gayo Tubruk" data-price="22000"><img src="assets/teh-tarik.png"><div class="info"><div class="name">Kopi Gayo Tubruk</div><div class="price">Rp. 22.000</div></div></div>
+            </div>
+          </div>
+          <div class="cart-panel">
+            <div class="cart-head"><span class="icon">shopping_cart</span><div class="title">Keranjang</div><div class="count" id="cartCount">0 item</div></div>
+            <div class="cart-list" id="cartList"></div>
+            <div class="cart-foot">
+              <div class="pay-label">METODE PEMBAYARAN</div>
+              <div class="pay-methods" id="payMethods">
+                <button data-pay="Tunai" class="is-active">Tunai</button>
+                <button data-pay="QRIS">QRIS</button>
+                <button data-pay="Debit">Debit</button>
+              </div>
+              <div class="summary-row"><span>Subtotal</span><span id="subtotalText">Rp. 0</span></div>
+              <div class="summary-row"><span id="taxLabel">Pajak &amp; Layanan (10%)</span><span id="taxText">Rp. 0</span></div>
+              <div class="summary-total"><span class="label">Total</span><span class="value" id="totalText">Rp. 0</span></div>
+              <div class="btn-pay" id="btnOpenPay"><span class="icon">point_of_sale</span> Bayar · <span id="payMethodText">Tunai</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ---- KASIR: Dashboard ---- -->
+      <div class="page" data-page="kasir:dash">
+        <div class="page-head"><div class="page-head-text"><div class="title">Dashboard Kasir</div><div class="sub">Ringkasan shift berjalan</div></div><span class="icon" style="font-size:27px;color:var(--accent)">account_circle</span></div>
+        <div class="page-body">
+          <div class="grid-4">
+            <div class="mini-card"><div class="lbl">Kas Awal Shift</div><div class="val">Rp. 500.000</div></div>
+            <div class="mini-card"><div class="lbl">Penjualan Shift</div><div class="val">Rp. 2.340.000</div></div>
+            <div class="mini-card"><div class="lbl">Transaksi</div><div class="val">37</div></div>
+            <div class="mini-card"><div class="lbl">Rata-rata / Struk</div><div class="val">Rp. 63.200</div></div>
+          </div>
+          <div class="grid-2" style="flex:1">
+            <div class="card">
+              <h3>Metode Pembayaran</h3>
+              <div class="status-list" style="margin-top:16px">
+                <div><div class="row-top"><span>Tunai</span><span>Rp. 1.180.000</span></div><div class="track" style="height:7px"><div class="fill" style="width:50%;background:linear-gradient(90deg,#b81111,#e33)"></div></div></div>
+                <div><div class="row-top"><span>QRIS</span><span>Rp. 860.000</span></div><div class="track" style="height:7px"><div class="fill" style="width:37%;background:linear-gradient(90deg,#b81111,#e33)"></div></div></div>
+                <div><div class="row-top"><span>Debit</span><span>Rp. 300.000</span></div><div class="track" style="height:7px"><div class="fill" style="width:13%;background:linear-gradient(90deg,#b81111,#e33)"></div></div></div>
+              </div>
+              <div style="margin-top:22px;padding:12px 14px;border-radius:10px;background:#fdf2f2;font:400 11.5px/1.6 Poppins;color:#7a3030">Tutup shift wajib dilakukan sebelum 16.00 WIB. Selisih kas akan tercatat pada laporan owner.</div>
+            </div>
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center"><h3>Transaksi Terakhir</h3><span class="link-more" data-action="goKasirTrx">Lihat Semua →</span></div>
+              <div style="margin-top:12px">
+                <div class="list-row"><span>#131AIK · Meja 4</span><span class="amt">Rp. 85.000</span></div>
+                <div class="list-row"><span>#130AHJ · Take Away</span><span class="amt">Rp. 44.000</span></div>
+                <div class="list-row"><span>#129AGI · Meja 2</span><span class="amt">Rp. 30.000</span></div>
+                <div class="list-row"><span>#128AFH · Meja 7</span><span class="amt">Rp. 52.000</span></div>
+                <div class="list-row"><span>#127AEG · Meja 1</span><span class="amt">Rp. 80.000</span></div>
+              </div>
+              <div class="btn-finish" style="margin-top:18px;justify-content:center;width:100%" data-action="goKasirPos"><span class="icon">add</span> Transaksi Baru</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ---- KASIR: Transaksi ---- -->
+      <div class="page" data-page="kasir:trx">
+        <div class="page-head"><div class="page-head-text"><div class="title">Transaksi</div><div class="sub">Riwayat struk hari ini</div></div><span class="icon" style="font-size:27px;color:var(--accent)">account_circle</span></div>
+        <div class="page-body">
+          <div class="card">
+            <div class="table-head cols-trx"><div>ID</div><div>Waktu</div><div>Item</div><div>Metode</div><div>Total</div><div style="text-align:center">Struk</div></div>
+            <div class="table-row cols-trx"><div>#131AIK</div><div>15.42 WIB</div><div>Nasi Goreng Aceh x 2</div><div>Tunai</div><div style="font-weight:600">Rp. 85.000</div><div style="text-align:center"><span class="chip-print">Cetak</span></div></div>
+            <div class="table-row cols-trx"><div>#130AHJ</div><div>15.20 WIB</div><div>Kopi Gayo x 2</div><div>QRIS</div><div style="font-weight:600">Rp. 44.000</div><div style="text-align:center"><span class="chip-print">Cetak</span></div></div>
+            <div class="table-row cols-trx"><div>#129AGI</div><div>14.58 WIB</div><div>Nasi Goreng Aceh x 1</div><div>Tunai</div><div style="font-weight:600">Rp. 30.000</div><div style="text-align:center"><span class="chip-print">Cetak</span></div></div>
+            <div class="table-row cols-trx"><div>#128AFH</div><div>14.31 WIB</div><div>Mie Aceh Goreng x 2</div><div>Debit</div><div style="font-weight:600">Rp. 52.000</div><div style="text-align:center"><span class="chip-print">Cetak</span></div></div>
+            <div class="table-row cols-trx"><div>#127AEG</div><div>14.02 WIB</div><div>Teh Tarik x 4</div><div>QRIS</div><div style="font-weight:600">Rp. 80.000</div><div style="text-align:center"><span class="chip-print">Cetak</span></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ---- KASIR: Laporan Shift ---- -->
+      <div class="page" data-page="kasir:laporan">
+        <div class="page-head"><div class="page-head-text"><div class="title">Laporan Shift</div><div class="sub">Senin, 20 Juli 2026 · Shift Pagi</div></div><span class="icon" style="font-size:27px;color:var(--accent)">account_circle</span></div>
+        <div class="page-body" style="flex-direction:row;gap:16px">
+          <div class="card" style="flex:1">
+            <h3>Rekap Kas</h3>
+            <div style="margin-top:14px">
+              <div class="finance-row"><span>Kas Awal</span><span>Rp. 500.000</span></div>
+              <div class="finance-row"><span>Penjualan Tunai</span><span>Rp. 1.180.000</span></div>
+              <div class="finance-row"><span>Penjualan Non-Tunai</span><span>Rp. 1.160.000</span></div>
+              <div class="finance-row"><span>Pengeluaran Kas</span><span>Rp. 120.000</span></div>
+              <div class="finance-row" style="font:600 13.5px Poppins;color:#141414"><span>Kas Seharusnya</span><span style="color:var(--accent)">Rp. 1.560.000</span></div>
+            </div>
+            <div style="margin-top:6px;display:flex;gap:10px">
+              <input placeholder="Kas fisik dihitung" style="flex:1;border:1px solid #dcdcdc;border-radius:9px;height:40px;padding:0 14px;font:400 12.5px Poppins">
+              <div class="btn-finish">Tutup Shift</div>
+            </div>
+          </div>
+          <div class="card" style="width:300px;flex:none">
+            <h3>Menu Terlaris</h3>
+            <div style="margin-top:14px;display:flex;flex-direction:column;gap:12px">
+              <div style="display:flex;gap:10px;align-items:center"><img class="prod-thumb" style="width:44px;height:34px" src="assets/nasi-goreng.png"><div style="flex:1"><div style="font:500 12px Poppins;color:#222">Nasi Goreng Aceh</div><div style="font:400 11px Poppins;color:#8a8a8a">18 porsi</div></div><div style="font:700 12px Poppins">Rp. 540.000</div></div>
+              <div style="display:flex;gap:10px;align-items:center"><img class="prod-thumb" style="width:44px;height:34px" src="assets/mie-aceh.png"><div style="flex:1"><div style="font:500 12px Poppins;color:#222">Mie Aceh Goreng</div><div style="font:400 11px Poppins;color:#8a8a8a">12 porsi</div></div><div style="font:700 12px Poppins">Rp. 300.000</div></div>
+              <div style="display:flex;gap:10px;align-items:center"><img class="prod-thumb" style="width:44px;height:34px" src="assets/teh-tarik.png"><div style="flex:1"><div style="font:500 12px Poppins;color:#222">Teh Tarik Original</div><div style="font:400 11px Poppins;color:#8a8a8a">21 gelas</div></div><div style="font:700 12px Poppins">Rp. 420.000</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ---- DAPUR: Daftar Pesanan ---- -->
+      <div class="page" data-page="dapur:list">
+        <div class="page-head"><div class="page-head-text"><div class="title">Daftar Pesanan</div></div><div class="status-pill-live"><span class="dot"></span> Dapur aktif · 4 antrian</div></div>
+        <div class="page-body">
+          <div class="toolbar">
+            <div class="search-box" style="height:42px"><span class="icon">search</span><input placeholder="Cari ID Pelanggan"></div>
+            <div class="btn btn-ghost" style="width:186px;height:42px;justify-content:center">Semua Status <span class="icon">expand_more</span></div>
+            <div class="btn btn-ghost" style="width:186px;height:42px;justify-content:center">Semua Antrian <span class="icon">expand_more</span></div>
+          </div>
+          <div class="card">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <h3 style="font-size:16px">Pesanan Terbaru</h3>
+              <div class="btn btn-primary">Lihat Semua</div>
+            </div>
+            <div id="dapurListRows">
+              <div class="table-head cols-dapur" style="margin-top:14px"><div>ID Pesanan</div><div>Pelanggan</div><div>Item</div><div>Total</div><div>Status</div><div>Waktu</div><div>Aksi</div></div>
+              <div class="table-row cols-dapur dapur-open"><div>#123ABC</div><div>Budi</div><div>Nasi Goreng x 2</div><div style="font-weight:600">Rp. 60.000</div><div><span class="badge wait">Menunggu</span></div><div>20.00 WIB</div><div><span class="chip-detail">Lihat Detail</span></div></div>
+              <div class="table-row cols-dapur dapur-open"><div>#124ABD</div><div>Sari</div><div>Mie Aceh x 1</div><div style="font-weight:600">Rp. 25.000</div><div><span class="badge wait">Menunggu</span></div><div>20.05 WIB</div><div><span class="chip-detail">Lihat Detail</span></div></div>
+              <div class="table-row cols-dapur dapur-open"><div>#125ACE</div><div>Budi</div><div>Kopi Sanger x 3</div><div style="font-weight:600">Rp. 54.000</div><div><span class="badge proc">Diproses</span></div><div>20.10 WIB</div><div><span class="chip-detail">Lihat Detail</span></div></div>
+              <div class="table-row cols-dapur dapur-open"><div>#126ADF</div><div>Rani</div><div>Nasi Goreng x 2</div><div style="font-weight:600">Rp. 60.000</div><div><span class="badge proc">Diproses</span></div><div>20.14 WIB</div><div><span class="chip-detail">Lihat Detail</span></div></div>
+              <div class="table-row cols-dapur dapur-open"><div>#127AEG</div><div>Doni</div><div>Teh Tarik x 4</div><div style="font-weight:600">Rp. 80.000</div><div><span class="badge ready">Siap Diantar</span></div><div>20.20 WIB</div><div><span class="chip-detail">Lihat Detail</span></div></div>
+              <div class="table-row cols-dapur dapur-open"><div>#128AFH</div><div>Budi</div><div>Mie Aceh x 2</div><div style="font-weight:600">Rp. 50.000</div><div><span class="badge ready">Siap Diantar</span></div><div>20.26 WIB</div><div><span class="chip-detail">Lihat Detail</span></div></div>
+              <div class="table-row cols-dapur dapur-open"><div>#129AGI</div><div>Intan</div><div>Nasi Goreng x 1</div><div style="font-weight:600">Rp. 30.000</div><div><span class="badge done">Selesai</span></div><div>20.31 WIB</div><div><span class="chip-detail">Lihat Detail</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ---- DAPUR: Checklist ---- -->
+      <div class="page" data-page="dapur:check">
+        <div class="page-head"><div class="page-head-left"><div class="back-btn" data-action="goDapurList"><span class="icon">arrow_back</span></div><div class="title" style="font:700 19px Poppins;color:#141414">Checklist Pesanan</div></div></div>
+        <div class="check-layout">
+          <div class="check-list-wrap">
+            <div class="check-note" style="margin-top:0">Daftar Item Pesanan</div>
+            <div class="check-list" id="checkList">
+              <div class="check-head"><div>No</div><div>Menu</div><div>Jumlah</div><div>Checklist</div></div>
+              <div class="check-row" data-idx="0"><div>1</div><div>Nasi Goreng Aceh</div><div>1</div><div class="mark"><span class="icon checked" data-if="checked">check_box</span><span class="icon unchecked" data-if="unchecked">check_box_outline_blank</span></div></div>
+              <div class="check-row" data-idx="1"><div>2</div><div>Mie Aceh Goreng</div><div>1</div><div class="mark"><span class="icon checked" data-if="checked">check_box</span><span class="icon unchecked" data-if="unchecked">check_box_outline_blank</span></div></div>
+              <div class="check-row" data-idx="2"><div>3</div><div>Teh Tarik Original</div><div>1</div><div class="mark"><span class="icon checked" data-if="checked">check_box</span><span class="icon unchecked" data-if="unchecked">check_box_outline_blank</span></div></div>
+            </div>
+            <div class="check-note">Catatan Dapur (Opsional)</div>
+            <textarea placeholder="Contoh: pedas sedang, tanpa bawang, pisahkan kuah…"></textarea>
+            <div class="check-actions">
+              <div class="btn-flat" style="padding:0 30px;height:44px;border-radius:8px;display:flex;align-items:center">Simpan Catatan</div>
+              <div class="btn-finish" data-action="finishOrder">Tandai Pesanan Selesai</div>
+            </div>
+          </div>
+          <div class="check-side">
+            <div class="order-id-card">
+              <div><div class="lbl">ID Pesanan</div><div class="val">#123ABC</div></div>
+              <div class="status-mini"><div class="lbl">Status</div><div class="badge proc" style="margin-top:3px">Diproses</div></div>
+            </div>
+            <div class="progress-card">
+              <h4>Progres Penyelesaian</h4>
+              <div style="flex:1"></div>
+              <div class="ring" id="progressRing"><div class="ring-inner" id="progressPct">0 %</div></div>
+              <div style="flex:1"></div>
+              <div class="done-text" id="doneText">0 / 3 Item selesai</div>
+              <div class="ready-text" id="readyText">Menunggu item lain diselesaikan</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ---- DAPUR: Dashboard ---- -->
+      <div class="page" data-page="dapur:dash">
+        <div class="page-head"><div class="page-head-text"><div class="title">Dashboard Dapur</div><div class="sub">Antrian masak hari ini</div></div></div>
+        <div class="page-body">
+          <div class="grid-4">
+            <div class="tile-mini" style="background:linear-gradient(180deg,#fdf3cd,#f7e9b0)"><div class="num" style="color:#8a6a09">2</div><div class="lbl" style="color:#8a6a09">Menunggu</div></div>
+            <div class="tile-mini" style="background:linear-gradient(180deg,#dbeafe,#c9dffb)"><div class="num" style="color:#1d4fa8">2</div><div class="lbl" style="color:#1d4fa8">Diproses</div></div>
+            <div class="tile-mini" style="background:linear-gradient(180deg,#d9f5cf,#c6edbb)"><div class="num" style="color:#2c7a2c">2</div><div class="lbl" style="color:#2c7a2c">Siap Diantar</div></div>
+            <div class="tile-mini" style="background:linear-gradient(180deg,#ececec,#dedede)"><div class="num" style="color:#4a4a4a">14</div><div class="lbl" style="color:#4a4a4a">Selesai Hari Ini</div></div>
+          </div>
+          <div class="grid-3">
+            <div class="dapur-queue-card" style="border-left:5px solid #e8b427" data-action="goDapurCheck"><div class="row-top">#123ABC <span>2 mnt lalu</span></div><div class="items">Nasi Goreng Aceh × 2<br>Teh Tarik Original × 1</div><div class="cta">Mulai Masak →</div></div>
+            <div class="dapur-queue-card" style="border-left:5px solid #3b82f6" data-action="goDapurCheck"><div class="row-top">#125ACE <span>6 mnt lalu</span></div><div class="items">Kopi Sanger × 3<br>Mie Aceh Goreng × 1</div><div class="cta">Lanjut Checklist →</div></div>
+            <div class="dapur-queue-card" style="border-left:5px solid #4bbf5a" data-action="goDapurCheck"><div class="row-top">#127AEG <span>11 mnt lalu</span></div><div class="items">Teh Tarik Original × 4</div><div class="cta">Serahkan ke Kasir →</div></div>
+          </div>
+          <div class="card">
+            <h3>Rata-rata Waktu Masak</h3>
+            <div class="avg-time" style="margin-top:14px">
+              <div><div class="num">8<small> mnt</small></div><div class="lbl">Makanan</div></div>
+              <div><div class="num">3<small> mnt</small></div><div class="lbl">Minuman</div></div>
+              <div><div class="num green">96%</div><div class="lbl">Tepat waktu</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ---- DAPUR: Riwayat ---- -->
+      <div class="page" data-page="dapur:riwayat">
+        <div class="page-head"><div class="page-head-text"><div class="title">Riwayat Pesanan</div><div class="sub">Pesanan yang sudah diselesaikan dapur</div></div></div>
+        <div class="page-body">
+          <div class="card">
+            <div class="table-head cols-history"><div>ID Pesanan</div><div>Item</div><div>Selesai</div><div>Durasi Masak</div><div>Catatan</div></div>
+            <div class="table-row cols-history"><div>#122AAB</div><div>Nasi Goreng Aceh x 2</div><div>19.42 WIB</div><div>7 mnt</div><div style="color:#8a8a8a">Pedas sedang</div></div>
+            <div class="table-row cols-history"><div>#121AAC</div><div>Mie Aceh Kuah x 1</div><div>19.30 WIB</div><div>9 mnt</div><div style="color:#8a8a8a">—</div></div>
+            <div class="table-row cols-history"><div>#120AAD</div><div>Kopi Gayo x 2</div><div>19.18 WIB</div><div>3 mnt</div><div style="color:#8a8a8a">Tanpa gula</div></div>
+            <div class="table-row cols-history"><div>#119AAE</div><div>Teh Tarik x 4</div><div>19.02 WIB</div><div>4 mnt</div><div style="color:#8a8a8a">Es sedikit</div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============ MODALS ============ -->
+  <div class="view" id="view-payModal">
+    <div class="modal-layer">
+      <div class="modal-pay">
+        <h3>Konfirmasi Pembayaran</h3>
+        <div class="sub">Meja 4 · Kasir Shift Pagi</div>
+        <div class="amount-box">
+          <div class="lbl">Total Tagihan</div>
+          <div class="amount" id="modalTotalText">Rp. 0</div>
+          <div class="lbl">Metode: <span id="modalPayMethod">Tunai</span></div>
+        </div>
+        <div class="modal-actions">
+          <div class="btn-cancel" data-action="closeModal">Batal</div>
+          <div class="btn-confirm" data-action="confirmPay">Selesaikan &amp; Kirim ke Dapur</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="view" id="view-doneModal">
+    <div class="modal-layer">
+      <div class="modal-done">
+        <div class="check-circle"><span class="icon">check</span></div>
+        <h3>Pembayaran Berhasil</h3>
+        <p>Pesanan <span id="lastOrderIdText">#000000</span> sudah masuk antrian dapur.<br>Struk siap dicetak.</p>
+        <div class="modal-actions">
+          <div class="btn-outline" data-action="closeModal">Cetak Struk</div>
+          <div class="btn-solid" data-action="closeModal">Transaksi Baru</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
